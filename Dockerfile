@@ -12,7 +12,7 @@ COPY . .
 
 EXPOSE 5000
 
-ENV FLASK_ENV=production
+ENV SENTINEL_HOST=0.0.0.0
 ENV SENTINEL_SECRET=change_this_in_production
 
 CMD ["python", "run.py"]

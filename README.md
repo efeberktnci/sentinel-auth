@@ -76,9 +76,19 @@ Each of these routes sends the user into a local provider-style flow and then re
 ### 1. Start the application
 
 ```powershell
-cd C:\Users\Efeberk\Desktop\SentinelAuth
+git clone https://github.com/efeberktnci/sentinel-auth.git
+cd sentinel-auth
+pip install -r requirements.txt
 python run.py
 ```
+
+Or with Docker:
+
+```bash
+docker compose up --build
+```
+
+Both ways listen on `127.0.0.1` only, because the lab is vulnerable on purpose.
 
 ### 2. Open the vulnerable login page
 
@@ -249,7 +259,6 @@ SentinelAuth/
 |   `-- templates/
 |-- docs/
 |   |-- architecture.md
-|   |-- manual-walkthrough.md
 |   `-- assets/
 |-- run.py
 |-- Dockerfile

@@ -34,4 +34,11 @@ if __name__ == "__main__":
     app = create_app()
     print("\n  SentinelAuth -- Local Identity Integrity Lab")
     print("  http://127.0.0.1:5000\n")
-    app.run(debug=True, host="0.0.0.0", port=5000, threaded=True)
+    # Local only by default: this lab is vulnerable on purpose, and the Flask
+    # debugger allows code execution for anyone who can reach it.
+    app.run(
+        debug=os.environ.get("SENTINEL_DEBUG") == "1",
+        host=os.environ.get("SENTINEL_HOST", "127.0.0.1"),
+        port=5000,
+        threaded=True,
+    )
